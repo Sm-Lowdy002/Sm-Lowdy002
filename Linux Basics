@@ -1,0 +1,756 @@
+c- command
+(c) ifconfig
+
+(Result)
+
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+
+        inet
+10.0.2.15  netmask 255.255.255.0  broadcast 10.0.2.255
+
+        inet6
+fd17:625c:f037:2:52a0:8397:91f1:e7ce  prefixlen 64  scopeid
+0x0<global>
+
+        inet6
+fe80::2d24:eb73:afec:3a48  prefixlen
+64  scopeid 0x20<link>
+
+        ether
+08:00:27:63:b0:05  txqueuelen 1000  (Ethernet)
+
+        RX packets
+13  bytes 3461 (3.3 KiB)
+
+        RX errors
+0  dropped 0  overruns 0  frame 0
+
+        TX packets
+37  bytes 5134 (5.0 KiB)
+
+        TX errors
+0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+
+        inet
+127.0.0.1  netmask 255.0.0.0
+
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+
+        loop  txqueuelen 1000  (Local Loopback)
+
+        RX packets
+8  bytes 480 (480.0 B)
+
+        RX errors
+0  dropped 0  overruns 0  frame 0
+
+        TX packets
+8  bytes 480 (480.0 B)
+
+        TX errors
+0  dropped 0 overruns 0  carrier 0  collisions 0
+
+Now this is the ip address from my result => inet 10.0.2.15
+
+This ip address is made up of 4 bytes, counting the 4
+decimal places, same as 32 bits,  8 bits
+in each octet. It’s also called an ipv4 address.
+
+But a problem arises with this system because with this
+system we only have a limited number of ip addresses. We only have 2 ^ 32 (only
+4,294,976,296 ip addresses). But w already have more pple than that, since ipv4
+was here since 1981, no one thought we would ever reach here.
+
+A new ipv6 system was made, where big companies bought up
+all the ipv4 addresses and sold them to ISPs. ISPs then sell u the ipv6
+addresses, made up of 128 bits, which is 2 ^ 128, which is are so many. The
+ipv6 format is: inet6 fd17:625c:f037:2:52a0:8397:91f1:e7ce. But with one host ipv4
+address per route.
+
+Mac addresses: These are layer 2 protocols related to
+switching. Ipv4 and ipv6 are layer 3 protocols related to routing. A router
+itself can be said to be layer 2/layer 3 protocol, related to both switching
+and routing. The mac address format is: ether 08:00:27:63:b0:05. So the first 3
+octets in the mac address are what are known as identifiers. You can look them
+up in a mac address and OUI lookup and tell what machine it is or what program
+the machine is running, eg:, when I look up my identifiers ad the result comes
+back as Vmware, I’ll know it is my host machine I use for work.
+
+<u><span>TCP, UDP,<span class="ag-soft-line-break"></span>and the three-way handshake (layer 4 protocol)</span></u>
+
+TCP – Transmission Control Protocol (connection- oriented
+protocol): High reliability eg: a website (HTTP and HTTPS)
+
+UDP -User Datagram Protocol (connectionless protocol) eg: A
+streaming service and DNS
+
+They come into use in a process called scanning. (TCP is
+what is mostly scanned)
+
+Scanning TCP works on what is called the three-way handshake
+
+It works like: First I send a SYN packet, then I receive a
+SYN ACK packet, then I send back an ACK packet (SYN > SYN ACK > ACK).
+
+(cmd) wireshark&
+
+It opens up a tool used for capturing packet data, to see
+which ports are open on your machine.
+
+<u><span>Common<span class="ag-soft-line-break"></span>Ports and protocols</span></u>
+
+<u>TCP Ports</u>
+
+FTP – 21
+
+SSH – 22
+
+Telnet – 23
+
+SMTP – 25
+
+DNS – 53
+
+HTTP – 80 / HTTPS – 443
+
+POP3 – 110
+
+SMB – 139 + 445
+
+IMAP – 143
+
+<u>UDP Ports</u>
+
+DNS – 53
+
+DHCP – 67, 68
+
+TFTP – 69
+
+SNMP – 161
+
+<u><span>The OSI<span class="ag-soft-line-break"></span>model (Open Systems Interconnection)</span></u>
+
+1.      Physical layer (Data cables, cat6) Layer 1 -
+Please
+
+2.      Data layer (Switching, MAC addresses) Layer 2 - Do
+
+3.      Network layer (IP addresses, routing) Layer 3 - Not
+
+4.      Transport layer (TCP/UDP) Layer 4 - Throw
+
+5.      Session layer (Session management) Layer 5 - Sausage
+
+6.      Presentation layer (WMV, Jpeg, MOV) Layer 6 - Pizza
+
+7.      Application layer (HTTP, SMTP) Layer 7 – Away
+
+<u><span>Subnetting</span></u>
+
+Table (Book)
+
+A subnet looks like: netmask 255.255.255.0
+
+Network id: first id
+
+Broadcast id: The last id
+
+<u><span>Sudo<span class="ag-soft-line-break"></span>Overview</span></u>
+
+Sudo (super user Do) – It grants root privileges to the user
+
+(cmd) sudo su –
+
+There are certain files I can only access as the root user,
+a sensitive file like the (cmd) cat /etc/shadow, file.
+
+eg: Just typing; cat /etc/shadow
+
+Will return permission denied, but if I use: sudo cat /etc/shadow, and fill in my kali password, I get the hidden sensitive file.
+
+su kali = Go back to kali
+
+(c) pwd (Print Working Directory)= Similar to asking, where we at?
+
+(c) cd .. = Used to go a directory back
+
+(c) ls = Used to list all the folders in the present working directory
+
+Example of all this in use:
+
+(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public Templates Videos
+
+┌──(kali㉿kali)-[~]
+└─$ cd Documents
+
+┌──(kali㉿kali)-[~/Documents]
+└─$ ls
+
+┌──(kali㉿kali)-[~/Documents]
+└─$ cd ..
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public Templates Videos
+
+┌──(kali㉿kali)-[~]
+└─$ pwd
+/home/kali
+
+I was first in kali home, then used /ls/ to see the folders present in my directory, then used /cd Documents/ to change my working directory to the Documents folder, then used /cd ../ to go a directory back to kali home, which I displayed by using /pwd/.
+
+(c) mkdir =Used to make my own directories
+
+(c) rmdir =Used to remove a directory
+
+Example:
+
+┌──(kali㉿kali)-[/]
+└─$ cd home/kali/
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public Templates Videos
+
+┌──(kali㉿kali)-[~]
+└─$ mkdir sam
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public sam Templates Videos
+
+┌──(kali㉿kali)-[~]
+└─$ rmdir sam/
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public Templates Videos
+
+mkdir sam to make a directory called that and rmdir sam/ to remove the same directory, kind of self-explanatory.
+
+But I still have one issue with the navigation, an issue with ~ , / , home , and kali. Which one comes first etc.. / is the base of the user, when I /ls // I get :
+
+┌──(kali㉿kali)-[~]
+└─$ cd /
+
+┌──(kali㉿kali)-[/]
+└─$ ls
+bin dev home initrd.img.old lib32 lost+found mnt proc run srv sys usr vmlinuz
+boot etc initrd.img lib lib64 media opt root sbin swap tmp var vmlinuz.old
+
+Think of / as the root of all of all of it in my user.
+
+Home is under /.
+
+~ expands to /home/kali(or the set username)
+
+I can then go to the home, then kali by:
+
+┌──(kali㉿kali)-[/]
+└─$ cd home/
+
+┌──(kali㉿kali)-[/home]
+└─$ ls
+kali
+
+┌──(kali㉿kali)-[/home]
+└─$ cd kali/
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public Templates Videos
+
+So it is / => home => kali => Desktop/Documents...
+
+(c) ls -la = Displays hidden files and folders in your directory
+
+ls ~ = lists the directories in my home folder under my user.
+
+ls / = lists directories in my base root system
+
+(c) echo "Hey" > sam.txt = Echo does what I think it does, it just pastes the information typed in the " " and creates a folder called sam.
+
+Example:
+
+┌──(kali㉿kali)-[~]
+└─$ echo "Hey" > sam.txt
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads Music Pictures Public sam.txt Templates Videos
+
+I tried removing the sam.txt directory with /rmdir sam.txt// but it did not work
+
+(c) cp sam.txt Downloads/ = copies the sam.txt file to Downloads
+
+(c) rm Downloads/sam.txt = removes the sam.txt file we copied to the downloads
+
+(c) mv sam.txt Downloads/ = moves the sam.txt file to the Downloads folder
+
+I tried echoing hey with/echo "Hey" > sam.txt/, and it worked, I created a file named sam.txt in the location I was in (~), I copied it to downloads and later removed it to test the cp and rm commands, mv also works too. Problem came when I tried to remove the sam.txt file from the ~ directory. I tried rm /sam.txt, rm /sam.txt/, rm sam.txt/ but to no avail. They all returned "no such file or directory found", but if my pwd is ~, typing: rm sam.txt works, but why:
+
+Using / at the start means start from the file system root.
+
+Using / at the end means that this must be a directory, but it's a file.
+
+No leading / means to start from my pwd. So doing; rm sam.txt/ means remove it from my pwd but it has to be a directory, so I wonder, can rm /~sam.txt work?
+
+It does not work because of the Shell Expansion Order. Shell expansion happens before the command runs. To explain it simply, ~ only expands when it is alone or at the start of a path component. So,rm ~/sam.txt works the same as rm sam.txt, given my pwd is ~ in my second scenario. When ~ is used in between characters, shell takes it as part of the file name, so an error occurs.
+
+The locate feature: eg; locate bash = locates all the bash commands, so it can be used to locate any command.
+
+(c) updatedb = An update database command used to update the database (Advisable to frequently use it)
+
+(c) passwd = Used to update your password
+
+Note that some of the commands only work with root priviledges, so the need the sudo command before or the user is already using kali as th root user.
+
+man pages: These are the instructions given for a command eg: (c) man ls = Gives me all possible ls commands in my kali, sort of like a guide maybe when I forget sth.
+
+## Users and Priviledges
+
+Priviledges work as permissions to grant access to a specific functions eg:
+
+(c) ls -la
+
+┌──(kali㉿kali)-[~]
+└─$ ls -la  
+total 176
+drwx------ 16 kali kali 4096 Mar 3 16:14 .
+drwxr-xr-x 3 root root 4096 Dec 2 21:36 ..
+-rw-r--r-- 1 kali kali 220 Dec 2 21:36 .bash_logout
+-rw-r--r-- 1 kali kali 5551 Dec 2 21:36 .bashrc
+-rw-r--r-- 1 kali kali 3526 Dec 2 21:36 .bashrc.original
+drwxrwxr-x 7 kali kali 4096 Feb 26 14:24 .cache
+drwxr-xr-x 12 kali kali 4096 Feb 26 15:53 .config
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Desktop
+-rw-r--r-- 1 kali kali 35 Feb 26 11:42 .dmrc
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Documents
+drwxr-xr-x 2 kali kali 4096 Mar 3 15:17 Downloads
+-rw-r--r-- 1 kali kali 11759 Dec 2 21:36 .face
+lrwxrwxrwx 1 kali kali 5 Dec 2 21:36 .face.icon -> .face
+drwx------ 3 kali kali 4096 Feb 26 11:42 .gnupg
+-rw------- 1 kali kali 0 Feb 26 11:42 .ICEauthority
+drwxr-xr-x 3 kali kali 4096 Dec 2 21:36 .java
+drwxr-xr-x 5 kali kali 4096 Feb 26 11:42 .local
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Music
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Pictures
+-rw-r--r-- 1 kali kali 807 Dec 2 21:36 .profile
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Public
+drwx------ 3 kali kali 4096 Feb 26 11:42 .ssh
+-rw-r--r-- 1 kali kali 0 Feb 26 23:34 .sudo_as_admin_successful
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Templates
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-clipboard-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-clipboard-tty7-service.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-draganddrop-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-draganddrop-tty7-service.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-hostversion-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-seamless-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-seamless-tty7-service.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-vmsvga-session-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-vmsvga-session-tty7-service.pid
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Videos
+-rw------- 1 kali kali 49 Mar 3 06:54 .Xauthority
+-rw------- 1 kali kali 4406 Mar 3 13:58 .xsession-errors
+-rw------- 1 kali kali 4441 Feb 26 23:27 .xsession-errors.old
+-rw-r--r-- 1 kali kali 336 Dec 2 21:36 .zprofile
+-rw------- 1 kali kali 140 Mar 3 07:53 .zsh_history
+-rw-r--r-- 1 kali kali 10855 Dec 2 21:36 .zshrc
+
+Ok, first, a line that starts with a d is a directory, and the one starting with a - is a file. Eg; I take this line (drwxr-xr-x 3 root root 4096 Dec 2 21:36 .), I can see it starts with drwx, means the owner has full rwx(read, write, execute) priviledges, the next r-x is for the group that own the file,meaning they have only (read, execute) priviledges, and same to the third r-x belonging to all other users meaning they have read and execute priviledges only, but it varies across different directories.
+
+It comes into play in penetration testing a lot, because I will need a file with full rwx priviledges. Eg;
+
+┌──(kali㉿kali)-[~]
+└─$ ls -la /tmp/ 
+total 12
+drwxrwxrwt 12 root root 340 Mar 3 17:09 .
+drwxr-xr-x 18 root root 4096 Dec 2 22:02 ..
+-rw------- 1 kali kali 0 Mar 3 06:54 config-err-XXkZlG
+srwxrwxrwx 1 root root 0 Mar 3 07:20 dbus-TLndszHhuV
+drwxrwxrwt 2 root root 40 Mar 3 06:54 .font-unix
+drwxrwxrwt 2 root root 60 Mar 3 06:54 .ICE-unix
+srw-rw-rw- 1 root root 0 Mar 3 06:54 .iprt-localipc-DRMIpcServer
+drwx------ 3 root root 60 Mar 3 06:54 systemd-private-c02b9feec0cc4d13a3629847f539511f-colord.service-4Env2h
+drwx------ 3 root root 60 Mar 3 06:54 systemd-private-c02b9feec0cc4d13a3629847f539511f-haveged.service-JecfCh
+drwx------ 3 root root 60 Mar 3 06:54 systemd-private-c02b9feec0cc4d13a3629847f539511f-ModemManager.service-XqEEJR
+drwx------ 3 root root 60 Mar 3 06:54 systemd-private-c02b9feec0cc4d13a3629847f539511f-polkit.service-tIe4cO
+drwx------ 3 root root 60 Mar 3 06:54 systemd-private-c02b9feec0cc4d13a3629847f539511f-systemd-logind.service-XIvNEc
+drwx------ 3 root root 60 Mar 3 06:54 systemd-private-c02b9feec0cc4d13a3629847f539511f-upower.service-PiG5IA
+-r--r--r-- 1 root root 11 Mar 3 06:54 .X0-lock
+drwxrwxrwt 2 root root 60 Mar 3 06:54 .X11-unix
+-rw------- 1 kali kali 398 Mar 3 06:54 .xfsm-ICE-AJAWL3
+drwxrwxrwt 2 root root 40 Mar 3 06:54 .XIM-unix
+
+The temp/tmp folder normally has full rwx function so mostly when I do pen testing and want to download an exploit, I may actually upload it in the tmp folder cause of it's priviledges.
+
+So if I do:
+
+┌──(kali㉿kali)-[~]
+└─$ echo "Hello" > hello.txt
+
+┌──(kali㉿kali)-[~]
+└─$ ls
+Desktop Documents Downloads hello.txt Music Pictures Public Templates Videos
+
+┌──(kali㉿kali)-[~]
+└─$ ls -la  
+total 180
+drwx------ 16 kali kali 4096 Mar 3 17:16 .
+drwxr-xr-x 3 root root 4096 Dec 2 21:36 ..
+-rw-r--r-- 1 kali kali 220 Dec 2 21:36 .bash_logout
+-rw-r--r-- 1 kali kali 5551 Dec 2 21:36 .bashrc
+-rw-r--r-- 1 kali kali 3526 Dec 2 21:36 .bashrc.original
+drwxrwxr-x 7 kali kali 4096 Feb 26 14:24 .cache
+drwxr-xr-x 12 kali kali 4096 Feb 26 15:53 .config
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Desktop
+-rw-r--r-- 1 kali kali 35 Feb 26 11:42 .dmrc
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Documents
+drwxr-xr-x 2 kali kali 4096 Mar 3 15:17 Downloads
+-rw-r--r-- 1 kali kali 11759 Dec 2 21:36 .face
+lrwxrwxrwx 1 kali kali 5 Dec 2 21:36 .face.icon -> .face
+drwx------ 3 kali kali 4096 Feb 26 11:42 .gnupg
+-rw-rw-r-- 1 kali kali 6 Mar 3 17:16 hello.txt
+-rw------- 1 kali kali 0 Feb 26 11:42 .ICEauthority
+drwxr-xr-x 3 kali kali 4096 Dec 2 21:36 .java
+drwxr-xr-x 5 kali kali 4096 Feb 26 11:42 .local
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Music
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Pictures
+-rw-r--r-- 1 kali kali 807 Dec 2 21:36 .profile
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Public
+drwx------ 3 kali kali 4096 Feb 26 11:42 .ssh
+-rw-r--r-- 1 kali kali 0 Feb 26 23:34 .sudo_as_admin_successful
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Templates
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-clipboard-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-clipboard-tty7-service.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-draganddrop-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-draganddrop-tty7-service.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-hostversion-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-seamless-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-seamless-tty7-service.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-vmsvga-session-tty7-control.pid
+-rw-r----- 1 kali kali 5 Mar 3 06:54 .vboxclient-vmsvga-session-tty7-service.pid
+drwxr-xr-x 2 kali kali 4096 Feb 26 11:42 Videos
+-rw------- 1 kali kali 49 Mar 3 06:54 .Xauthority
+-rw------- 1 kali kali 4406 Mar 3 13:58 .xsession-errors
+-rw------- 1 kali kali 4441 Feb 26 23:27 .xsession-errors.old
+-rw-r--r-- 1 kali kali 336 Dec 2 21:36 .zprofile
+-rw------- 1 kali kali 140 Mar 3 07:53 .zsh_history
+-rw-r--r-- 1 kali kali 10855 Dec 2 21:36 .zshrc
+
+I have (-rw-rw-r-- 1 kali kali 6 Mar 3 17:16 hello.txt) but it only has rw(read, write) priviledges. But if I want change it and also include also an execute function, I can use the change mode command.
+
+(c) chmod +rwx hello.txt = To include all the rwx functions. I can also use a number system eg: chmod 777 hello.txt includes all the rwx functions
+
+(c) adduser = A command used to add a new user, eg: sam, vin ...
+
+Eg:
+
+┌──(root㉿kali)-[~]
+└─# adduser
+fatal: Only one or two names allowed.
+
+┌──(root㉿kali)-[~]
+└─# adduser sam
+New password: 
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for sam
+Enter the new value, or press ENTER for the default
+ Full Name []:  
+ Room Number []: 
+Work Phone []: 
+Home Phone []: 
+Other []: 
+Is the information correct? [Y/n] y
+
+┌──(root㉿kali)-[~]
+└─# su sam 
+┌──(sam㉿kali)-[/root]
+
+The su command stands for switch user, so it switches the user to the specified one. One thing to remember is that the new user I just created (sam) does not have sudo priviledges, since it is a new user created after the kali user, the user (sam) has what is known as lower priviledges
+
+## Common network commands
+
+I have already dealt with ifconfig, displaying the ipv4, ipv6, ether, among other information. There is another command used in wireless penetration testing, (c) iwconfig. Eg:
+
+┌──(root㉿kali)-[~]
+└─# iwconfig
+lo no wireless extensions.
+
+eth0 no wireless extensions.
+
+(c) ping 10.0.2.15 = command that will ping the specified ip address. I just used my locally available ip address from my isp. Eg:
+
+┌──(root㉿kali)-[~]
+└─# ping 10.0.2.15
+PING 10.0.2.15 (10.0.2.15) 56(84) bytes of data.
+64 bytes from 10.0.2.15: icmp_seq=1 ttl=64 time=0.038 ms
+64 bytes from 10.0.2.15: icmp_seq=2 ttl=64 time=0.043 ms
+64 bytes from 10.0.2.15: icmp_seq=3 ttl=64 time=0.092 ms
+64 bytes from 10.0.2.15: icmp_seq=4 ttl=64 time=0.038 ms
+64 bytes from 10.0.2.15: icmp_seq=5 ttl=64 time=0.050 ms
+64 bytes from 10.0.2.15: icmp_seq=6 ttl=64 time=0.036 ms
+64 bytes from 10.0.2.15: icmp_seq=7 ttl=64 time=0.043 ms
+64 bytes from 10.0.2.15: icmp_seq=8 ttl=64 time=0.045 ms
+64 bytes from 10.0.2.15: icmp_seq=9 ttl=64 time=0.044 ms
+64 bytes from 10.0.2.15: icmp_seq=10 ttl=64 time=0.043 ms
+^C
+
+10 packets transmitted, 10 received, 0% packet loss, time 9206ms
+rtt min/avg/max/mdev = 0.036/0.047/0.092/0.015 ms
+
+I guess ping just check if the specified address location is active, that's why it returns when I ping my own ip address compard to a non-existent ip address that u can guess. Eg:
+
+┌──(root㉿kali)-[~]
+└─# ping 10.0.1.15
+PING 10.0.1.15 (10.0.1.15) 56(84) bytes of data.
+ping: Warning: invalid tv_usec 3869132996682560310 us
+ping: Warning: time of day goes back (-135712013298693 s), taking countermeasures
+ping: Warning: invalid tv_usec 3869132996682560471 us
+ping: Warning: time of day goes back (-135712013298693 s), taking countermeasures
+64 bytes from 10.0.1.15: icmp_seq=0 ttl=255 time=0.000 ms
+wrong data byte #16 should be 0x10 but was 0xa
+#16 a 0 1 f 8 0 9d 64 0 2 0 3 3f d4 a7 69 0 0 0 0 ab 85 9 0 0 0 0 0 10 11 12 13 
+#48 14 15 16 17 18 19 1a 1b 
+ping: Warning: invalid tv_usec 3869132996682560511 us
+ping: Warning: time of day goes back (-135712013298693 s), taking countermeasures
+64 bytes from 10.0.1.15: icmp_seq=0 ttl=255 time=0.000 ms (DUP!)
+wrong data byte #16 should be 0x10 but was 0xa
+#16 a 0 1 f 8 0 9d 64 0 2 0 3 3f d4 a7 69 0 0 0 0 ab 85 9 0 0 0 0 0 10 11 12 13 
+#48 14 15 16 17 18 19 1a 1b 
+ping: Warning: invalid tv_usec 3869132996682560559 us
+ping: Warning: time of day goes back (-135712013298693 s), taking countermeasures
+64 bytes from 10.0.1.15: icmp_seq=0 ttl=255 time=0.000 ms (DUP!)
+wrong data byte #16 should be 0x10 but was 0xa
+#16 a 0 1 f 8 0 9d 64 0 2 0 3 3f d4 a7 69 0 0 0 0 ab 85 9 0 0 0 0 0 10 11 12 13 
+#48 14 15 16 17 18 19 1a 1b 
+ping: Warning: invalid tv_usec 3869132996683061882 us
+ping: Warning: time of day goes back (-139010548182018 s), taking countermeasures
+64 bytes from 10.0.1.15: icmp_seq=0 ttl=255 time=0.000 ms (DUP!)
+wrong data byte #16 should be 0x10 but was 0xa
+#16 a 0 1 f 8 0 ca 3e 0 2 0 6 42 d4 a7 69 0 0 0 0 7a a8 a 0 0 0 0 0 10 11 12 13 
+#48 14 15 16 17 18 19 1a 1b 
+ping: Warning: invalid tv_usec 3869132996683062060 us
+ping: Warning: time of day goes back (-139010548182018 s), taking countermeasures
+64 bytes from 10.0.1.15: icmp_seq=0 ttl=255 time=0.000 ms (DUP!)
+wrong data byte #16 should be 0x10 but was 0xa
+#16 a 0 1 f 8 0 ca 3e 0 2 0 6 42 d4 a7 69 0 0 0 0 7a a8 a 0 0 0 0 0 10 11 12 13 
+#48 14 15 16 17 18 19 1a 1b 
+ping: Warning: invalid tv_usec 3869132996683062243 us
+ping: Warning: time of day goes back (-139010548182018 s), taking countermeasures
+64 bytes from 10.0.1.15: icmp_seq=0 ttl=255 time=0.000 ms (DUP!)
+wrong data byte #16 should be 0x10 but was 0xa
+#16 a 0 1 f 8 0 ca 3e 0 2 0 6 42 d4 a7 69 0 0 0 0 7a a8 a 0 0 0 0 0 10 11 12 13 
+#48 14 15 16 17 18 19 1a 1b 
+^C
+
+8 packets transmitted, 1 received, +5 duplicates, 87.5% packet loss, time 7137ms
+rtt min/avg/max/mdev = 0.000/0.000/0.000/0.000 ms, pipe 7
+
+It just returns a error
+
+(c) arp -a = A command that shows u the ip address that my machine talks to and the mac address associated with it. Eg:
+
+┌──(root㉿kali)-[~]
+└─# arp -a
+? (10.0.2.2) at 52:55:0a:00:02:02 [ether] on eth0
+
+(c) netstat -ano = Shows the active commands running on the machine. Eg:
+
+┌──(root㉿kali)-[~]
+└─# netstat -ano
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address Foreign Address State Timer
+udp 0 0 10.0.2.15:68 10.0.2.2:67 ESTABLISHED off (0.00/0/0)
+raw6 0 0 :::58 :::* 7 off (0.00/0/0)
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags Type State I-Node Path
+unix 3 [ ] STREAM CONNECTED 67114 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 12605  
+unix 3 [ ] STREAM CONNECTED 13552  
+unix 2 [ ] DGRAM 9679  
+unix 3 [ ] STREAM CONNECTED 36429  
+unix 3 [ ] STREAM CONNECTED 36419  
+unix 3 [ ] STREAM CONNECTED 11117  
+unix 3 [ ] STREAM CONNECTED 11892 /run/dbus/system_bus_socket
+unix 3 [ ] STREAM CONNECTED 7673  
+unix 3 [ ] STREAM CONNECTED 38975  
+unix 3 [ ] STREAM CONNECTED 11879 /run/user/1000/at-spi/bus_0
+unix 2 [ ] DGRAM CONNECTED 154600  
+unix 3 [ ] STREAM CONNECTED 13607 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 11925 @/tmp/.X11-unix/X0
+unix 3 [ ] STREAM CONNECTED 11827  
+unix 3 [ ] STREAM CONNECTED 10779 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 12411  
+unix 2 [ ] DGRAM CONNECTED 422161  
+unix 3 [ ] STREAM CONNECTED 14392 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 13476  
+unix 3 [ ] STREAM CONNECTED 10892 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 10739 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 8157  
+unix 3 [ ] STREAM CONNECTED 12479  
+unix 3 [ ] STREAM CONNECTED 11611  
+unix 3 [ ] STREAM CONNECTED 9680 /┌──(root㉿kali)-[~]
+└─# netstat -ano
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address Foreign Address State Timer
+udp 0 0 10.0.2.15:68 10.0.2.2:67 ESTABLISHED off (0.00/0/0)
+raw6 0 0 :::58 :::* 7 off (0.00/0/0)
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags Type State I-Node Path
+unix 3 [ ] STREAM CONNECTED 67114 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 12605  
+unix 3 [ ] STREAM CONNECTED 13552  
+unix 2 [ ] DGRAM 9679  
+unix 3 [ ] STREAM CONNECTED 36429  
+unix 3 [ ] STREAM CONNECTED 36419  
+unix 3 [ ] STREAM CONNECTED 11117  
+unix 3 [ ] STREAM CONNECTED 11892 /run/dbus/system_bus_socket
+unix 3 [ ] STREAM CONNECTED 7673  
+unix 3 [ ] STREAM CONNECTED 38975  
+unix 3 [ ] STREAM CONNECTED 11879 /run/user/1000/at-spi/bus_0
+unix 2 [ ] DGRAM CONNECTED 154600  
+unix 3 [ ] STREAM CONNECTED 13607 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 11925 @/tmp/.X11-unix/X0
+unix 3 [ ] STREAM CONNECTED 11827  
+unix 3 [ ] STREAM CONNECTED 10779 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 12411  
+unix 2 [ ] DGRAM CONNECTED 422161  
+unix 3 [ ] STREAM CONNECTED 14392 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 13476  
+unix 3 [ ] STREAM CONNECTED 10892 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 10739 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 8157  
+unix 3 [ ] STREAM CONNECTED 12479  
+unix 3 [ ] STREAM CONNECTED 11611  
+unix 3 [ ] STREAM CONNECTED 9680 /run/dbus/system_bus_socket
+unix 3 [ ] STREAM CONNECTED 13748 ┌──(root㉿kali)-[~]
+└─# netstat -ano
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address Foreign Address State Timer
+udp 0 0 10.0.2.15:68 10.0.2.2:67 ESTABLISHED off (0.00/0/0)
+raw6 0 0 :::58 :::* 7 off (0.00/0/0)
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags Type State I-Node Path
+unix 3 [ ] STREAM CONNECTED 67114 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 12605  
+unix 3 [ ] STREAM CONNECTED 13552  
+unix 2 [ ] DGRAM 9679  
+unix 3 [ ] STREAM CONNECTED 36429  
+unix 3 [ ] STREAM CONNECTED 36419  
+unix 3 [ ] STREAM CONNECTED 11117  
+unix 3 [ ] STREAM CONNECTED 11892 /run/dbus/system_bus_socket
+unix 3 [ ] STREAM CONNECTED 7673  
+unix 3 [ ] STREAM CONNECTED 38975  
+unix 3 [ ] STREAM CONNECTED 11879 /run/user/1000/at-spi/bus_0
+unix 2 [ ] DGRAM CONNECTED 154600  
+unix 3 [ ] STREAM CONNECTED 13607 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 11925 @/tmp/.X11-unix/X0
+unix 3 [ ] STREAM CONNECTED 11827  
+unix 3 [ ] STREAM CONNECTED 10779 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 12411  
+unix 2 [ ] DGRAM CONNECTED 422161  
+unix 3 [ ] STREAM CONNECTED 14392 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 13476  
+unix 3 [ ] STREAM CONNECTED 10892 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 10739 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 8157  
+unix 3 [ ] STREAM CONNECTED 12479  
+unix 3 [ ] STREAM CONNECTED 11611  
+unix 3 [ ] STREAM CONNECTED 9680 /run/dbus/system_bus_socket
+unix 3 [ ] STREAM CONNECTED 13748 ┌──(root㉿kali)-[~]
+└─# netstat -ano
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address Foreign Address State Timer
+udp 0 0 10.0.2.15:68 10.0.2.2:67 ESTABLISHED off (0.00/0/0)
+raw6 0 0 :::58 :::* 7 off (0.00/0/0)
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags Type State I-Node Path
+unix 3 [ ] STREAM CONNECTED 67114 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 12605  
+unix 3 [ ] STREAM CONNECTED 13552  
+unix 2 [ ] DGRAM 9679  
+unix 3 [ ] STREAM CONNECTED 36429  
+unix 3 [ ] STREAM CONNECTED 36419  
+unix 3 [ ] STREAM CONNECTED 11117  
+unix 3 [ ] STREAM CONNECTED 11892 /run/dbus/system_bus_socket
+unix 3 [ ] STREAM CONNECTED 7673  
+unix 3 [ ] STREAM CONNECTED 38975  
+unix 3 [ ] STREAM CONNECTED 11879 /run/user/1000/at-spi/bus_0
+unix 2 [ ] DGRAM CONNECTED 154600  
+unix 3 [ ] STREAM CONNECTED 13607 /run/user/1000/at-spi/bus_0
+unix 3 [ ] STREAM CONNECTED 11925 @/tmp/.X11-unix/X0
+unix 3 [ ] STREAM CONNECTED 11827  
+unix 3 [ ] STREAM CONNECTED 10779 /run/user/1000/bus
+unix 3 [ ] STREAM CONNECTED 12411  
+unix 2 [ ] DGRAM CONNECTED 422161  
+unix 3 [ ] STREAM CONNECTED 14392 ...
+
+/netstat -ano/ and /arp -a/ are used in a pen test to see if the machine is communicating with anything else.
+
+(c) route = Shows you where traffic exits from your machine, eg:
+
+┌──(root㉿kali)-[~]
+└─# route
+Kernel IP routing table
+Destination Gateway Genmask Flags Metric Ref Use Iface
+default 10.0.2.2 0.0.0.0 UG 100 0 0 eth0
+10.0.2.0 0.0.0.0 255.255.255.0 U 100 0 0 eth0
+
+Like in this case, traffic exits from 10.0.2.0
+
+## Network commands update
+
+(c) ip a = similar to iconfig but it just gives a little more information. Eg:
+
+┌──(kali㉿kali)-[~]
+└─$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+ link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+ inet 127.0.0.1/8 scope host lo
+ valid_lft forever preferred_lft forever
+ inet6 ::1/128 scope host noprefixroute 
+valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+ link/ether 08:00:27:63:b0:05 brd ff:ff:ff:ff:ff:ff
+ inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute eth0
+ valid_lft 83044sec preferred_lft 83044sec
+ inet6 fd17:625c:f037:2:52a0:8397:91f1:e7ce/64 scope global dynamic noprefixroute 
+valid_lft 86216sec preferred_lft 14216sec
+ inet6 fe80::2d24:eb73:afec:3a48/64 scope link noprefixroute 
+valid_lft forever preferred_lft forever
+
+It still provides the ipv, ipv6, ether, plus other info.
+
+(c) ip n = The "n" stands for neighbour. It is a command similar to arp.
+
+┌──(kali㉿kali)-[~]
+└─$ ip n  
+10.0.2.2 dev eth0 lladdr 52:55:0a:00:02:02 REACHABLE 
+fe80::2 dev eth0 lladdr 52:56:00:00:00:02 router STALE
+
+(c) arp
+
+┌──(kali㉿kali)-[~]
+└─$ arp
+Address HWtype HWaddress Flags Mask Iface
+10.0.2.2 ether 52:55:0a:00:02:02 C eth0
+
+Both /ip n/ and /arp/ show you the ip address and the mac address that my machine talks to
+
+(c) ip r = A command similar to route that shows the exit of traffic from your machine, eg:
+
+┌──(kali㉿kali)-[~]
+└─$ ip r
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100
+
+(c) apt update && apt upgrade = Updates and upgrades the tools and some functions in kali.
+
+(c) apt install python-pip = Installs some python functions. There is also a pip3, but the regular pip is enough for here.
